@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luminos Peptides — Vial Design Mockup</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0d1117;
+      display: flex; align-items: center; justify-content: center;
+      min-height: 100vh; padding: 3rem;
+      font-family: 'IBM Plex Sans', sans-serif;
+      gap: 5rem; flex-wrap: wrap;
+    }
+
+    /* ===== VIAL ===== */
+    .vial-scene {
+      display: flex; flex-direction: column; align-items: center; gap: 1rem;
+    }
+    .vial-scene-label {
+      color: #5a6878; font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+    }
+
+    .vial {
+      width: 110px;
+      position: relative;
+      filter: drop-shadow(0 20px 40px rgba(0,0,0,0.6));
+    }
+
+    /* Cap */
+    .vial-cap {
+      width: 90px; height: 28px; margin: 0 auto;
+      background: linear-gradient(180deg, #2d1f5e 0%, #1a1040 60%, #0d0820 100%);
+      border-radius: 6px 6px 0 0;
+      position: relative; z-index: 3;
+      box-shadow: inset 0 2px 4px rgba(255,255,255,0.08);
+      border: 1px solid rgba(124,58,237,0.4);
+      border-bottom: none;
+    }
+    .vial-cap::after {
+      content: '';
+      position: absolute; bottom: -4px; left: 50%; transform: translateX(-50%);
+      width: 78px; height: 8px;
+      background: linear-gradient(180deg, #3d2a6e, #1a1040);
+      border-radius: 2px;
+      border: 1px solid rgba(124,58,237,0.3);
+    }
+
+    /* Crimping ring */
+    .vial-crimp {
+      width: 100px; height: 14px; margin: 0 auto;
+      background: linear-gradient(180deg,
+        #d4d4d4 0%,
+        #f0f0f0 20%,
+        #c0c0c0 40%,
+        #e8e8e8 60%,
+        #a8a8a8 100%
+      );
+      border-radius: 3px 3px 0 0;
+      position: relative; z-index: 2;
+      margin-top: -2px;
+    }
+    .vial-crimp::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(180deg, #b0b0b0, #888);
+    }
+
+    /* Body */
+    .vial-body {
+      width: 100px; margin: 0 auto;
+      background: linear-gradient(180deg,
+        rgba(220,230,245,0.15) 0%,
+        rgba(180,200,230,0.08) 30%,
+        rgba(160,185,220,0.06) 70%,
+        rgba(180,200,230,0.1) 100%
+      );
+      border: 1px solid rgba(255,255,255,0.12);
+      border-top: none;
+      border-radius: 0 0 16px 16px;
+      height: 160px;
+      position: relative; overflow: hidden;
+      backdrop-filter: blur(2px);
+    }
+    /* Glass highlight */
+    .vial-body::before {
+      content: '';
+      position: absolute; top: 0; left: 6px; bottom: 16px; width: 10px;
+      background: linear-gradient(180deg,
+        rgba(255,255,255,0.2) 0%,
+        rgba(255,255,255,0.06) 100%
+      );
+      border-radius: 0 0 4px 4px;
+    }
+    /* Right edge shine */
+    .vial-body::after {
+      content: '';
+      position: absolute; top: 0; right: 6px; bottom: 16px; width: 4px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 0 0 2px 2px;
+    }
+
+    /* Label */
+    .vial-label {
+      position: absolute; top: 12px; left: 8px; right: 8px;
+      background: linear-gradient(160deg, #0f0a22 0%, #1a1240 100%);
+      border: 1px solid rgba(124,58,237,0.5);
+      border-radius: 6px;
+      padding: 8px 7px 10px;
+      box-shadow: 0 2px 12px rgba(124,58,237,0.2);
+    }
+    .label-top-bar {
+      background: linear-gradient(90deg, #7c3aed, #a855f7);
+      border-radius: 3px 3px 0 0;
+      padding: 3px 5px;
+      margin: -8px -7px 6px -7px;
+      border-radius: 5px 5px 0 0;
+      display: flex; align-items: center; gap: 3px;
+    }
+    .label-logo-dot {
+      width: 5px; height: 5px; border-radius: 50%;
+      background: rgba(255,255,255,0.8);
+      box-shadow: 0 0 4px white;
+    }
+    .label-brand {
+      font-family: 'Syne', sans-serif;
+      font-size: 6px; font-weight: 800;
+      color: white; letter-spacing: 0.1em;
+    }
+    .label-compound {
+      font-family: 'Syne', sans-serif;
+      font-size: 13px; font-weight: 800;
+      color: #b8ff57; letter-spacing: -0.01em;
+      line-height: 1.1; margin-bottom: 5px;
+      text-shadow: 0 0 8px rgba(184,255,87,0.4);
+    }
+    .label-detail {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 5.5px; font-weight: 500;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.6; margin-bottom: 4px;
+    }
+    .label-pills {
+      display: flex; gap: 3px; flex-wrap: wrap; margin-top: 4px;
+    }
+    .label-pill {
+      background: rgba(184,255,87,0.12);
+      border: 1px solid rgba(184,255,87,0.3);
+      color: #b8ff57;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 4.5px; font-weight: 600;
+      padding: 1.5px 4px; border-radius: 2px;
+      letter-spacing: 0.08em;
+    }
+    .label-ruo {
+      background: rgba(255,87,87,0.15);
+      border: 1px solid rgba(255,87,87,0.3);
+      color: #ff8888;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 4px; font-weight: 600;
+      padding: 1.5px 3px; border-radius: 2px;
+      letter-spacing: 0.05em; margin-top: 4px;
+      text-align: center; width: 100%;
+    }
+
+    /* Powder */
+    .vial-powder {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 30px;
+      background: linear-gradient(180deg,
+        rgba(184,255,87,0.05) 0%,
+        rgba(184,255,87,0.12) 100%
+      );
+      border-radius: 0 0 14px 14px;
+    }
+
+    /* Bottom */
+    .vial-bottom {
+      width: 80px; height: 8px; margin: 0 auto;
+      background: linear-gradient(180deg, rgba(180,200,220,0.12), rgba(160,185,210,0.06));
+      border-radius: 0 0 12px 12px;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-top: none;
+    }
+
+    /* ===== LABEL CARD (flat) ===== */
+    .label-card {
+      width: 260px;
+      background: linear-gradient(160deg, #0f0a22 0%, #1a1240 100%);
+      border: 1px solid rgba(124,58,237,0.4);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 0 40px rgba(124,58,237,0.15);
+      filter: drop-shadow(0 20px 40px rgba(0,0,0,0.5));
+    }
+    .card-header {
+      background: linear-gradient(90deg, #7c3aed, #a855f7);
+      padding: 10px 16px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .card-logo-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.9); box-shadow: 0 0 6px white; }
+    .card-brand { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 800; color: white; letter-spacing: 0.12em; }
+    .card-body { padding: 16px; }
+    .card-ref { font-family: 'IBM Plex Mono', monospace; font-size: 9px; font-weight: 600; color: rgba(124,58,237,0.8); margin-bottom: 6px; letter-spacing: 0.08em; }
+    .card-compound { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; color: #b8ff57; letter-spacing: -0.02em; line-height: 1; margin-bottom: 3px; text-shadow: 0 0 12px rgba(184,255,87,0.3); }
+    .card-name { font-family: 'IBM Plex Mono', monospace; font-size: 8px; color: rgba(255,255,255,0.45); margin-bottom: 14px; letter-spacing: 0.05em; }
+    .card-divider { height: 1px; background: rgba(124,58,237,0.2); margin-bottom: 12px; }
+    .card-row { display: flex; gap: 6px; align-items: baseline; margin-bottom: 5px; }
+    .card-key { font-family: 'IBM Plex Mono', monospace; font-size: 8px; font-weight: 600; color: rgba(255,255,255,0.35); min-width: 70px; letter-spacing: 0.05em; }
+    .card-val { font-family: 'IBM Plex Mono', monospace; font-size: 9px; font-weight: 600; color: rgba(255,255,255,0.8); }
+    .card-badges { display: flex; gap: 6px; margin-top: 14px; flex-wrap: wrap; }
+    .card-badge { font-family: 'IBM Plex Mono', monospace; font-size: 7.5px; font-weight: 700; padding: 3px 8px; border-radius: 3px; letter-spacing: 0.08em; }
+    .badge-purity { background: rgba(184,255,87,0.12); border: 1px solid rgba(184,255,87,0.3); color: #b8ff57; }
+    .badge-ruo { background: rgba(255,87,87,0.12); border: 1px solid rgba(255,87,87,0.3); color: #ff8888; }
+    .badge-gmp { background: rgba(34,211,238,0.1); border: 1px solid rgba(34,211,238,0.25); color: #22d3ee; }
+    .card-footer { background: rgba(0,0,0,0.2); padding: 8px 16px; border-top: 1px solid rgba(124,58,237,0.15); font-family: 'IBM Plex Mono', monospace; font-size: 7px; color: rgba(255,255,255,0.25); letter-spacing: 0.04em; }
+
+    /* Caption */
+    .design-caption {
+      text-align: center; color: #5a6878;
+      font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem;
+      line-height: 1.8; max-width: 300px;
+    }
+    .design-caption strong { color: #b8ff57; }
+  </style>
+</head>
+<body>
+
+  <!-- VIAL -->
+  <div class="vial-scene">
+    <div class="vial">
+      <div class="vial-cap"></div>
+      <div class="vial-crimp"></div>
+      <div class="vial-body">
+        <div class="vial-label">
+          <div class="label-top-bar">
+            <div class="label-logo-dot"></div>
+            <span class="label-brand">LUMINOS</span>
+          </div>
+          <div class="label-compound">BPC-157</div>
+          <div class="label-detail">CONTAINS: 5 MG<br/>LYOPHILIZED POWDER<br/>PURITY &gt; 99%</div>
+          <div class="label-pills">
+            <span class="label-pill">99% HPLC</span>
+            <span class="label-pill">COA INCL.</span>
+          </div>
+          <div class="label-ruo">FOR RESEARCH USE ONLY</div>
+        </div>
+        <div class="vial-powder"></div>
+      </div>
+      <div class="vial-bottom"></div>
+    </div>
+    <div class="vial-scene-label">3D Vial Render</div>
+  </div>
+
+  <!-- LABEL CARD -->
+  <div class="vial-scene">
+    <div class="label-card">
+      <div class="card-header">
+        <div class="card-logo-dot"></div>
+        <span class="card-brand">LUMINOS PEPTIDES</span>
+      </div>
+      <div class="card-body">
+        <div class="card-ref">REF: LP-001-BPC-5MG</div>
+        <div class="card-compound">BPC-157</div>
+        <div class="card-name">Body Protection Compound-157</div>
+        <div class="card-divider"></div>
+        <div class="card-row"><span class="card-key">CAS #:</span><span class="card-val">137525-51-0</span></div>
+        <div class="card-row"><span class="card-key">Formula:</span><span class="card-val">C₆₂H₉₈N₁₆O₂₂</span></div>
+        <div class="card-row"><span class="card-key">M.W.:</span><span class="card-val">1419.55 g/mol</span></div>
+        <div class="card-row"><span class="card-key">Contents:</span><span class="card-val">5 mg Lyophilized</span></div>
+        <div class="card-badges">
+          <span class="card-badge badge-purity">PURITY &gt; 99% HPLC</span>
+          <span class="card-badge badge-gmp">GMP FACILITY</span>
+          <span class="card-badge badge-ruo">RESEARCH USE ONLY</span>
+        </div>
+      </div>
+      <div class="card-footer">Not for human or veterinary use &nbsp;|&nbsp; luminospeptides.com</div>
+    </div>
+    <div class="vial-scene-label">Product Label Card</div>
+  </div>
+
+  <!-- CAPTION -->
+  <div style="width:100%; text-align:center; padding-top: 1rem;">
+    <div class="design-caption">
+      <strong>Luminos Peptides — Vial & Label Design Mockup</strong><br/>
+      Purple gradient cap · Silver crimp ring · Clear glass body<br/>
+      Acid green compound name · Dark label with LUMINOS branding<br/>
+      "FOR RESEARCH USE ONLY" footer on every vial
+    </div>
+  </div>
+
+</body>
+</html>
